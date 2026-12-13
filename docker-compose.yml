@@ -1,0 +1,22 @@
+# Alternativa a "gradlew bootRun": levanta los dos microservicios con Docker.
+#   docker compose up --build
+services:
+  usuarios-service:
+    build:
+      context: .
+      dockerfile: usuarios-service/Dockerfile
+    ports: ["3001:3001"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-esucar-dev-secret}
+    volumes: ["usuarios-data:/app/data"]
+  avances-service:
+    build:
+      context: .
+      dockerfile: avances-service/Dockerfile
+    ports: ["3002:3002"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-esucar-dev-secret}
+    volumes: ["avances-data:/app/data"]
+volumes:
+  usuarios-data:
+  avances-data:
