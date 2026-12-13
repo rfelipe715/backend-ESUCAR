@@ -1,0 +1,16 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Bases de datos locales de los microservicios
+data/
+*.db
+
+# IDE y archivos personales
+.idea/
+*.iml
+.vscode/
+.kotlin/
+local.properties
+out/
