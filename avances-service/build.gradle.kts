@@ -10,9 +10,17 @@ group = "cl.esucar"
 version = "1.0.0"
 description = "Microservicio de avances (bitácora) y entregas de hitos de ESUCAR"
 
+// Bytecode Java 17 (igual que CatalogoNora); compila con cualquier JDK 17 o superior.
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
 kotlin {
-    jvmToolchain(17)
-    compilerOptions { freeCompilerArgs.add("-Xjsr305=strict") }
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        freeCompilerArgs.add("-Xjsr305=strict")
+    }
 }
 
 dependencies {
